@@ -26,3 +26,13 @@ All notable changes to Brasswork AI will be documented here.
 - Protection against merging applicants sharing family contacts.
 - Superseded submission reporting through superseded.csv.
 - Automated tests for identity matching and deduplication.
+
+- Dynamic makerspace rule configuration.
+- Deterministic area status checks.
+- Reference-date-based age calculation.
+- Minimum age and guardian validation.
+- Calendar-based induction expiry checks.
+- Timezone-aware availability overlap calculation.
+- Cross-midnight availability handling.
+- Rule check reporting through rule_checks.csv.
+- 27 automated tests covering business rule edge cases.
