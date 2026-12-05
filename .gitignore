@@ -24,6 +24,9 @@ htmlcov/
 
 # Local databases
 *.db
+*.db-journal
+*.db-wal
+*.db-shm
 *.sqlite
 *.sqlite3
 
@@ -44,3 +47,6 @@ output/drafts_checkpoint.jsonl
 output/checkpoint_metadata.json
 output/drafts_checkpoint.jsonl.tmp
 output/checkpoint_metadata.json.tmp
+
+# Generated human decisions
+output/decisions.csv
