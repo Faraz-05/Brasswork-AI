@@ -36,3 +36,14 @@ All notable changes to Brasswork AI will be documented here.
 - Cross-midnight availability handling.
 - Rule check reporting through rule_checks.csv.
 - 27 automated tests covering business rule edge cases.
+
+
+- Pydantic schemas for structured application review drafts.
+- Deterministic offline multi-label tagging.
+- Exact source evidence extraction.
+- Open-area suggestions based on application text.
+- Human review flags and staff clarification questions.
+- Command-line pipeline with offline execution.
+- Input directory protection.
+- Drafting and end-to-end integration tests.
+- Offline pipeline installation and execution documentation.
