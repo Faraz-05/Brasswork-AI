@@ -34,3 +34,13 @@ output/decisions.csv
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Temporary pipeline outputs
+output_backup/
+output_offline/
+
+# Resumable pipeline checkpoints
+output/drafts_checkpoint.jsonl
+output/checkpoint_metadata.json
+output/drafts_checkpoint.jsonl.tmp
+output/checkpoint_metadata.json.tmp

@@ -47,3 +47,20 @@ All notable changes to Brasswork AI will be documented here.
 - Input directory protection.
 - Drafting and end-to-end integration tests.
 - Offline pipeline installation and execution documentation.
+
+### Added
+
+- Configurable hosted LLM request throttling.
+- Provider-aware retry delays and bounded retries.
+- Resumable hosted pipeline execution using `--resume`.
+- Automatic checkpoint persistence after each application.
+- Input fingerprinting and model consistency checks.
+- API request, token usage and rate-limit statistics.
+- Checkpoint persistence and recovery unit tests.
+
+### Fixed
+
+- Unavailable hosted model configuration.
+- Insufficient API error logging.
+- Excessive fallback generation caused by inadequate rate-limit handling.
+- Repeated retries for oversized API requests.
