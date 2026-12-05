@@ -97,3 +97,37 @@ v0.1 implements the complete offline processing pipeline.
 
 Hosted LLM drafting, staff review dashboard and evaluation
 will be implemented in subsequent releases.
+
+## Hosted LLM execution
+
+Configure the following environment variables in `.env`:
+
+- `LLM_BASE_URL`
+- `LLM_MODEL`
+- `LLM_API_KEY`
+- `LLM_REQUEST_INTERVAL`
+- `LLM_MAX_ATTEMPTS`
+
+Run the hosted pipeline:
+
+```bash
+python pipeline.py --input data --output output
+```
+
+Resume an interrupted execution or retry previously unsuccessful drafts:
+
+```bash
+python pipeline.py --input data --output output --resume
+```
+
+Successful drafts generated using the configured model are reused during resumed execution. Progress is automatically checkpointed after each newly processed application.
+
+Input fingerprints and model metadata are used to detect incompatible resume attempts. Outputs created before checkpoint support require unchanged input files and drafting logic when first imported.
+
+The pipeline respects provider retry delays when available and uses bounded retries with offline fallback when hosted drafting fails.
+
+Offline execution does not require API credentials or network connectivity.
+
+```bash
+python pipeline.py --input data --output output_offline --offline
+```
