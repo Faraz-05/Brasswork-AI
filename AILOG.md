@@ -26,3 +26,22 @@
 - **Additional improvement:** Added input fingerprinting and model consistency checks to reduce the risk of reusing stale drafts.
 - **Verification:** Checkpoint tests, offline pipeline execution and hosted resume execution.
 - **Learning:** External API reliability requires integration testing, quota management and recovery mechanisms beyond mocked unit tests.
+
+### Evaluation-driven discovery of model limitations
+
+**Initial assumption:** The hosted LLM was expected to outperform the keyword-based offline baseline because of its ability to understand semantic context.
+
+**How the issue was discovered:** I implemented a reproducible evaluation framework using 30 staff-labelled samples and executed two independent runs for each drafting mode.
+
+**Observed results:**
+
+- Offline tag F1-score: 92.86%.
+- Hosted LLM tag F1-score: 91.33%.
+- Offline review flag recall: 75.00%.
+- Hosted LLM review flag recall: 62.50%.
+- Hosted combined prediction consistency: 80.00%.
+- Both approaches missed the required review flag for sample S30 in both runs.
+
+**Action taken:** I retained the original measured results, documented the failure cases and reported precision, recall, F1-score, consistency and latency rather than relying only on accuracy.
+
+**Learning:** A larger AI model does not necessarily outperform deterministic methods on every task. Structured output validation ensures output format and selected constraints but cannot guarantee semantic correctness. Human review remains essential, and evaluation results must be reported transparently.

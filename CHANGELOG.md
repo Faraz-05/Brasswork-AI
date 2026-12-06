@@ -76,3 +76,17 @@ All notable changes to Brasswork AI will be documented here.
 - Append-only decision history.
 - Latest-decision CSV export.
 - Automated tests for decision persistence, validation, filtering and review data integration.
+
+### Added
+
+- Repeated drafting evaluation using the supplied staff-labelled sample.
+- Offline and hosted evaluation modes.
+- Multi-label tag precision, recall, F1-score and exact-match metrics.
+- Binary review flag classification metrics.
+- Run-to-run prediction consistency measurement.
+- Drafting latency measurement and percentile statistics.
+- Failure analysis identifying missing tags, extra tags and review flag mismatches.
+- Separate successful LLM and overall hosted pipeline metrics.
+- Automatically generated Markdown evaluation report.
+- Raw JSON evaluation results for reproducibility.
+- Automated tests for evaluation calculations, data validation and integration.
