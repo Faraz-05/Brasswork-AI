@@ -5,7 +5,31 @@
 
 ### ChatGPT
 
+ChatGPT was used as a development assistant throughout the project for:
+
+- Planning the system architecture and implementation phases.
+- Generating initial Python implementations and automated tests.
+- Understanding application validation, deduplication and deterministic rule logic.
+- Designing structured LLM prompts and response validation.
+- Debugging API authentication, rate limits and checkpoint recovery.
+- Developing the Streamlit review dashboard.
+- Implementing evaluation metrics and report generation.
+- Preparing technical documentation and Git workflows.
+
+I reviewed the generated code, executed it locally, inspected terminal outputs, tested individual components and made corrections where necessary.
+
+AI-generated suggestions were not treated as automatically correct. The following sections document issues identified during development and the changes made to address them.
+
 ## AI Corrections and Developer Changes
+
+### Unavailable hosted model configuration
+
+- **AI suggestion:** Initially configure `llama-3.3-70b-versatile` as the hosted model.
+- **Issue:** The configured provider returned an HTTP 404 error because the model was unavailable.
+- **Detection:** Executed a live API smoke test and inspected the provider error response.
+- **Correction:** Retrieved the provider's available model list and selected `openai/gpt-oss-120b`.
+- **Verification:** Successfully generated hosted application drafts and completed the labelled-sample evaluation.
+- **Learning:** Model availability should be verified against the actual provider rather than relying on previously known model names.
 
 ### Calendar-based induction validity
 
