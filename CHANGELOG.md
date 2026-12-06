@@ -64,3 +64,15 @@ All notable changes to Brasswork AI will be documented here.
 - Insufficient API error logging.
 - Excessive fallback generation caused by inadequate rate-limit handling.
 - Repeated retries for oversized API requests.
+
+### Added
+
+- Streamlit-based human application review dashboard.
+- Application search and filtering.
+- Dashboard statistics and review progress tracking.
+- Original application, deterministic rule and generated draft views.
+- Explicit human decision confirmation.
+- Persistent SQLite decision storage.
+- Append-only decision history.
+- Latest-decision CSV export.
+- Automated tests for decision persistence, validation, filtering and review data integration.
