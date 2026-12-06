@@ -45,3 +45,21 @@
 **Action taken:** I retained the original measured results, documented the failure cases and reported precision, recall, F1-score, consistency and latency rather than relying only on accuracy.
 
 **Learning:** A larger AI model does not necessarily outperform deterministic methods on every task. Structured output validation ensures output format and selected constraints but cannot guarantee semantic correctness. Human review remains essential, and evaluation results must be reported transparently.
+
+### Hosted API reliability and resumable execution
+
+**Initial issue:** The initial hosted pipeline experienced frequent HTTP 429 rate-limit errors. Although the automated tests passed, the real API workload produced many offline fallback drafts.
+
+**How I noticed:** I inspected the terminal execution logs and counted the `drafted_by` values in the generated JSONL output.
+
+**Changes made:** I introduced configurable request throttling, retry delays, provider error logging, checkpoint persistence and resumable execution. Successful hosted drafts were preserved instead of being regenerated.
+
+**Observed results:**
+
+- Initial hosted execution: 35 successful LLM drafts.
+- First resumed execution: 176 successful LLM drafts.
+- Final resumed execution: 204 successful LLM drafts out of 205 applications.
+- The final resumed execution reused 176 drafts and attempted the remaining 29 applications.
+- One application continued to receive HTTP 413 and was retained as an explicitly labelled offline fallback.
+
+**Learning:** Mocked API tests are insufficient to establish real-world provider reliability. Resumable execution reduces unnecessary API calls, while explicit fallback handling prevents an individual model failure from interrupting the complete application review workflow.
