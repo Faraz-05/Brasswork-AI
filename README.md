@@ -162,3 +162,42 @@ Human decisions are stored independently in a local SQLite database at `output/r
 The dashboard does not require live LLM API access after pipeline outputs have been generated.
 
 The reviewer name is self-reported. This application is a local review prototype and does not implement production authentication or role-based access control.
+
+## Drafting Evaluation
+
+The evaluation framework measures drafting performance against the supplied staff-labelled dataset.
+
+Run the offline baseline:
+
+```bash
+python evaluate.py --input data --output output_offline --mode offline --runs 2
+```
+
+Run the hosted model evaluation and offline comparison:
+
+```bash
+python evaluate.py --input data --output output --mode both --runs 2
+```
+
+### Evaluation metrics
+
+- Multi-label tag precision, recall and F1-score.
+- Exact tag-set match.
+- Review flag accuracy, precision, recall and F1-score.
+- False-positive and false-negative analysis.
+- Run-to-run prediction consistency.
+- Mean, median and P95 drafting latency.
+- Hosted API fallback rate.
+
+### Generated evaluation files
+
+| File | Description |
+|---|---|
+| `output/eval.md` | Automatically generated evaluation report |
+| `output/eval_results.json` | Raw predictions, reference labels and calculated metrics |
+
+Expected staff labels are excluded from model inputs to prevent evaluation data leakage.
+
+Hosted pipeline metrics and successful LLM-only metrics are reported separately to distinguish model performance from offline fallback performance.
+
+The evaluation measures advisory drafting quality, not automated applicant eligibility or final decisions.
