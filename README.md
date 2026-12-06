@@ -131,3 +131,34 @@ Offline execution does not require API credentials or network connectivity.
 ```bash
 python pipeline.py --input data --output output_offline --offline
 ```
+
+## Human Review Dashboard
+
+Launch the local staff review application:
+
+```bash
+python -m streamlit run app.py
+```
+
+The dashboard loads the original applications, deterministic rule results and generated drafts from the pipeline outputs.
+
+### Features
+
+- Search applications by ID or applicant name.
+- Filter by requested area, tags, draft source and human review status.
+- Inspect complete original application data.
+- View deterministic rule results and supporting details.
+- Inspect generated drafts, evidence and review flags.
+- Record human decisions with reviewer names and reasons.
+- View persistent decision history.
+- Export the latest human decisions to `output/decisions.csv`.
+
+### Human oversight
+
+The generated drafts are advisory only. No application is automatically approved, declined or authorized by the AI.
+
+Human decisions are stored independently in a local SQLite database at `output/review.db`. Every decision revision creates a new history record without modifying the original application or generated draft.
+
+The dashboard does not require live LLM API access after pipeline outputs have been generated.
+
+The reviewer name is self-reported. This application is a local review prototype and does not implement production authentication or role-based access control.
