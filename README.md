@@ -1,203 +1,383 @@
-
 # Brasswork AI
 
-A human-in-the-loop application review system developed
-for the CMTPL AI and Data Science Internship 2027
-take-home assignment.
+**AI drafts, a person decides.**
 
-## Overview
+A human-in-the-loop application review system for Brasswork Makerspace, developed for the CMTPL AI and Data Science Internship 2027 assignment.
 
-Brasswork AI helps makerspace staff review applications
-through deterministic rule checks and AI-assisted drafting.
+Brasswork AI combines deterministic rule checking, structured LLM drafting and human decision-making to assist staff in reviewing makerspace applications without delegating final decisions to artificial intelligence.
 
-The system validates application data, identifies superseded
-submissions, checks makerspace rules, and generates structured
-review notes.
+## Features
 
-All final decisions remain with human staff.
+- JSONL application ingestion and validation.
+- Duplicate detection and latest-submission selection.
+- Deterministic eligibility and scheduling checks.
+- OpenAI-compatible hosted LLM drafting.
+- Network-independent offline drafting.
+- Structured response and evidence validation.
+- Prompt injection mitigation.
+- Configurable API throttling and retries.
+- Checkpoint-based resumable execution.
+- Interactive Streamlit review dashboard.
+- Persistent human decisions and revision history.
+- CSV decision export.
+- Reproducible drafting evaluation and failure analysis.
 
-## Core Principles
+## System Architecture
 
-- AI drafts, a person decides.
-- Business rules are evaluated by deterministic Python code.
-- Original input files remain unchanged.
-- AI-generated information must be grounded in application data.
-- Staff decisions remain separate from AI-generated drafts.
-- The pipeline must support offline execution.
+```text
+Applications JSONL + Area Configuration
+                  |
+          Input Validation
+                  |
+           Deduplication
+                  |
+       Deterministic Rule Engine
+                  |
+        Advisory Draft Generation
+           /                \
+     Hosted LLM          Offline
+           \                /
+         Structured Validation
+                  |
+       Streamlit Review Dashboard
+                  |
+           Human Decision
+                  |
+       SQLite History + CSV Export
+```
+
+The language model provides advisory drafts only. Eligibility checks are implemented in Python, and final decisions remain with human staff.
 
 ## Technology Stack
 
-- Python
-- Pydantic
-- OpenAI-compatible API
-- Streamlit
-- SQLite
-- Scikit-learn
-- Pytest
+| Component | Technology |
+|---|---|
+| Programming language | Python |
+| Hosted LLM integration | OpenAI-compatible API |
+| Hosted model | openai/gpt-oss-120b |
+| Hosted provider | Groq |
+| Schema validation | Pydantic |
+| Data processing | Python, Pandas |
+| Review interface | Streamlit |
+| Decision persistence | SQLite |
+| Automated testing | Pytest |
+| Version control | Git and GitHub |
 
-## Development Status
-
-Currently under development.
-
-## Assignment
-
-CMTPL AI and Data Science Internship 2027.
-
-
-## Getting Started
+## Installation
 
 ### Prerequisites
 
-- Python 3.11 or later
-- Git
+- Python 3.11 or newer recommended.
+- Git.
+- Internet access and API credentials only for hosted drafting.
 
-### Installation
+Development and testing were performed using Python 3.13.6.
 
-Clone the repository:
-
-    git clone https://github.com/Faraz-05/Brasswork-AI.git
-    cd Brasswork-AI
-
-Create a virtual environment:
-
-    python -m venv .venv
-
-Activate on Windows CMD:
-
-    .venv\Scripts\activate.bat
-
-Activate on Linux/macOS:
-
-    source .venv/bin/activate
-
-Install dependencies:
-
-    python -m pip install -r requirements.txt
-
-### Run the Offline Pipeline
-
-    python pipeline.py --input data --output output --offline
-
-Offline mode requires no API key and makes no network calls.
-
-### Generated Files
-
-- rejected.csv: Unusable application records and reasons.
-- superseded.csv: Earlier submissions replaced by newer ones.
-- rule_checks.csv: Deterministic area-level rule findings.
-- drafts.jsonl: Structured application review drafts.
-
-### Run Tests
-
-    python -m pytest tests -v
-
-### Current Release
-
-v0.1 implements the complete offline processing pipeline.
-
-Hosted LLM drafting, staff review dashboard and evaluation
-will be implemented in subsequent releases.
-
-## Hosted LLM execution
-
-Configure the following environment variables in `.env`:
-
-- `LLM_BASE_URL`
-- `LLM_MODEL`
-- `LLM_API_KEY`
-- `LLM_REQUEST_INTERVAL`
-- `LLM_MAX_ATTEMPTS`
-
-Run the hosted pipeline:
+### Clone the repository
 
 ```bash
-python pipeline.py --input data --output output
+git clone https://github.com/Faraz-05/Brasswork-AI.git
+cd Brasswork-AI
 ```
 
-Resume an interrupted execution or retry previously unsuccessful drafts:
+### Create a virtual environment
 
 ```bash
-python pipeline.py --input data --output output --resume
+python -m venv .venv
 ```
 
-Successful drafts generated using the configured model are reused during resumed execution. Progress is automatically checkpointed after each newly processed application.
+Windows Command Prompt:
 
-Input fingerprints and model metadata are used to detect incompatible resume attempts. Outputs created before checkpoint support require unchanged input files and drafting logic when first imported.
+```cmd
+.venv\Scripts\activate.bat
+```
 
-The pipeline respects provider retry delays when available and uses bounded retries with offline fallback when hosted drafting fails.
+Linux or macOS:
 
-Offline execution does not require API credentials or network connectivity.
+```bash
+source .venv/bin/activate
+```
+
+### Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Quick Start — Offline Mode
+
+Offline mode requires no API key and makes no external model requests.
 
 ```bash
 python pipeline.py --input data --output output_offline --offline
 ```
 
-## Human Review Dashboard
+The pipeline validates applications, identifies superseded submissions, performs deterministic rule checks and generates offline advisory drafts.
 
-Launch the local staff review application:
+Using a separate output directory preserves the hosted model results included in this repository.
 
-```bash
-python -m streamlit run app.py
+## Hosted LLM Configuration
+
+Create a `.env` file using `.env.example` as a template.
+
+```dotenv
+LLM_BASE_URL=https://api.groq.com/openai/v1
+LLM_MODEL=openai/gpt-oss-120b
+LLM_API_KEY=your_api_key
+
+LLM_REQUEST_INTERVAL=15
+LLM_MAX_ATTEMPTS=5
 ```
 
-The dashboard loads the original applications, deterministic rule results and generated drafts from the pipeline outputs.
+| Variable | Description |
+|---|---|
+| LLM_BASE_URL | OpenAI-compatible API base URL |
+| LLM_MODEL | Model identifier supported by the provider |
+| LLM_API_KEY | Provider API credential |
+| LLM_REQUEST_INTERVAL | Optional minimum request interval in seconds |
+| LLM_MAX_ATTEMPTS | Optional maximum generation attempts |
 
-### Features
+The actual `.env` file is excluded from version control.
 
-- Search applications by ID or applicant name.
-- Filter by requested area, tags, draft source and human review status.
-- Inspect complete original application data.
-- View deterministic rule results and supporting details.
-- Inspect generated drafts, evidence and review flags.
-- Record human decisions with reviewer names and reasons.
-- View persistent decision history.
-- Export the latest human decisions to `output/decisions.csv`.
+The implementation is not restricted to Groq. Other compatible endpoints can be configured using the environment variables.
 
-### Human oversight
+### Run hosted drafting
 
-The generated drafts are advisory only. No application is automatically approved, declined or authorized by the AI.
+```bash
+python pipeline.py --input data --output output
+```
 
-Human decisions are stored independently in a local SQLite database at `output/review.db`. Every decision revision creates a new history record without modifying the original application or generated draft.
+### Resume an interrupted or partially successful run
 
-The dashboard does not require live LLM API access after pipeline outputs have been generated.
+```bash
+python pipeline.py --input data --output output --resume
+```
 
-The reviewer name is self-reported. This application is a local review prototype and does not implement production authentication or role-based access control.
+Resume mode preserves reusable successful LLM drafts and retries applications requiring generation.
+
+Checkpoint metadata and input fingerprinting reduce the risk of reusing incompatible drafts.
+
+If hosted generation fails, an explicitly labelled offline fallback draft is produced. No application decision is made automatically.
+
+## Input Files
+
+The supplied dataset is located in the `data/` directory.
+
+| File | Description |
+|---|---|
+| applications.jsonl | Original application submissions |
+| areas.json | Makerspace area rules and available slots |
+| labelled_sample.jsonl | Staff-labelled drafting evaluation samples |
+
+The original input files are not modified by the pipeline.
+
+## Pipeline Output Files
+
+| File | Description |
+|---|---|
+| rejected.csv | Invalid application records and rejection reasons |
+| superseded.csv | Earlier submissions replaced by newer applications |
+| rule_checks.csv | Deterministic rule-check results |
+| drafts.jsonl | Structured advisory drafts |
+| eval.md | Generated evaluation report |
+| eval_results.json | Raw evaluation predictions and measurements |
+| decisions.csv | Exported human decisions, generated through the review interface |
+
+Local checkpoints and review databases are runtime artifacts and are excluded from version control.
+
+## Deterministic Rule Engine
+
+The rule engine evaluates requested areas using the supplied configuration.
+
+Checks include:
+
+- Whether the requested area is open.
+- Minimum age and guardian requirements.
+- Validity of previous induction records.
+- Availability overlap with scheduled workshop slots.
+- Timezone-aware availability comparison.
+
+Rule results are represented as `pass`, `fail` or `unclear`, accompanied by explanatory details.
+
+The LLM cannot override these deterministic results.
+
+## Human Review Dashboard
+
+Start the local review application:
+
+```bash
+streamlit run app.py
+```
+
+The dashboard allows staff to:
+
+1. Filter and search the application queue.
+2. Inspect the original application.
+3. Review deterministic rule results.
+4. Inspect the clearly labelled AI-generated draft.
+5. Record an independent human decision.
+6. Review previous decision history.
+7. Export recorded decisions as CSV.
+
+Supported human decisions:
+
+- Book induction.
+- Ask for more information.
+- Decline.
+
+Human decisions are stored separately from generated drafts in SQLite. Recording a new decision preserves the previous decision in the revision history.
+
+A `needs_review` value of `false` does not mean that an application has been approved. Every application still requires human review.
+
+## Full Dataset Processing Results
+
+The following results were obtained from the supplied application dataset.
+
+| Metric | Result |
+|---|---:|
+| Original application records | 210 |
+| Valid records | 207 |
+| Rejected records | 3 |
+| Superseded submissions | 1 |
+| Identical duplicate records | 1 |
+| Current applications | 205 |
+| Deterministic rule checks | 962 |
+| Total advisory drafts | 205 |
+| Successful hosted drafts | 204 |
+| Offline fallback drafts | 1 |
+| Hosted drafting success rate | 99.51% |
+
+The final hosted output was produced through checkpoint-based resumable execution.
+
+One application repeatedly encountered HTTP 413 from the provider and was retained as an explicitly labelled offline fallback.
+
+The hosted drafting success rate measures successful draft generation, not prediction accuracy.
 
 ## Drafting Evaluation
 
-The evaluation framework measures drafting performance against the supplied staff-labelled dataset.
+The evaluation framework measures advisory drafting performance against the supplied staff-labelled dataset.
 
-Run the offline baseline:
+### Offline baseline
 
 ```bash
 python evaluate.py --input data --output output_offline --mode offline --runs 2
 ```
 
-Run the hosted model evaluation and offline comparison:
+### Hosted and offline comparison
 
 ```bash
 python evaluate.py --input data --output output --mode both --runs 2
 ```
 
-### Evaluation metrics
+The evaluation excludes expected staff labels from model inputs.
 
-- Multi-label tag precision, recall and F1-score.
-- Exact tag-set match.
-- Review flag accuracy, precision, recall and F1-score.
-- False-positive and false-negative analysis.
-- Run-to-run prediction consistency.
-- Mean, median and P95 drafting latency.
-- Hosted API fallback rate.
+Thirty unique labelled samples were evaluated twice per mode, producing 120 total evaluation drafts.
 
-### Generated evaluation files
+### Measured Results
 
-| File | Description |
+| Metric | Offline | Hosted LLM |
+|---|---:|---:|
+| Tag precision | 92.86% | 88.76% |
+| Tag recall | 92.86% | 94.05% |
+| Tag F1-score | 92.86% | 91.33% |
+| Exact tag match | 80.00% | 81.67% |
+| Review flag accuracy | 93.33% | 95.00% |
+| Review flag precision | 75.00% | 100.00% |
+| Review flag recall | 75.00% | 62.50% |
+| Review flag F1-score | 75.00% | 76.92% |
+| Combined consistency | 100.00% | 80.00% |
+| Evaluation fallback rate | 0.00% | 0.00% |
+
+The hosted model completed all 60 evaluation generations successfully without rate-limit errors.
+
+The deterministic baseline outperformed the hosted model on some metrics. These results demonstrate the importance of transparent evaluation and mandatory human oversight.
+
+Detailed metrics, latency measurements and failure cases are available in [output/eval.md](output/eval.md).
+
+Raw predictions and measurements are available in [output/eval_results.json](output/eval_results.json).
+
+## Testing
+
+Run the complete automated test suite:
+
+```bash
+python -m pytest tests -q
+```
+
+The project achieved 175 passing automated tests before the final release audit.
+
+Test coverage includes:
+
+- Application validation.
+- Duplicate and superseded submission handling.
+- Deterministic rule checks.
+- Offline drafting.
+- Structured LLM validation.
+- API retries and fallback handling.
+- Checkpoint and resume functionality.
+- Human decision persistence.
+- Review data integration and filtering.
+- Evaluation metrics and consistency calculations.
+
+## AI Safety and Reliability
+
+The implementation uses several safeguards:
+
+- Separation of deterministic checks and LLM drafting.
+- Treatment of applicant text as untrusted input.
+- Structured response validation.
+- Restricted tag vocabulary.
+- Exact evidence quote verification.
+- Validation of suggested work areas.
+- Detection of recognized decision-making language.
+- Explicit offline fallback handling.
+- Mandatory human decisions.
+- Persistent decision revision history.
+
+These safeguards reduce risk but do not guarantee that every generated interpretation is correct.
+
+## Known Limitations
+
+- Identity matching relies on heuristic comparisons.
+- Conflicting records sharing an application ID are not separately reported.
+- Keyword-based drafting may miss implicit interests.
+- Hosted LLM responses may contain semantic errors.
+- Hosted execution depends on API availability and quota.
+- The labelled evaluation sample is small.
+- Review flag false negatives remain possible.
+- The dashboard is a local prototype without production authentication or multi-user access controls.
+- The application does not automatically schedule inductions, send communications or grant workshop access.
+
+## Project Documentation
+
+- [DESIGN.md](DESIGN.md) — Architecture, model inputs, safeguards and limitations.
+- [AI_LOG.md](AI_LOG.md) — AI assistance, development corrections and verification.
+- [CHANGELOG.md](CHANGELOG.md) — Development history and releases.
+- [Evaluation Report](output/eval.md) — Programmatically generated evaluation findings.
+
+## Release Milestones
+
+| Version | Description |
 |---|---|
-| `output/eval.md` | Automatically generated evaluation report |
-| `output/eval_results.json` | Raw predictions, reference labels and calculated metrics |
+| v0.1 | Complete offline application processing pipeline |
+| v1.0 | Hosted drafting, human review, evaluation and final submission |
 
-Expected staff labels are excluded from model inputs to prevent evaluation data leakage.
+## Demonstration
 
-Hosted pipeline metrics and successful LLM-only metrics are reported separately to distinguish model performance from offline fallback performance.
+A short demonstration of the application processing pipeline, review dashboard, human decision history and evaluation results will be added before the final release.
 
-The evaluation measures advisory drafting quality, not automated applicant eligibility or final decisions.
+## Author
+
+**Faraz Kazi**
+
+Bachelor of Engineering — Artificial Intelligence and Data Science
+
+Fr. Conceicao Rodrigues College of Engineering, Mumbai
+
+[GitHub](https://github.com/Faraz-05) | [LinkedIn](https://www.linkedin.com/in/farazkazi)
+
+---
+
+Developed for the CMTPL AI and Data Science Internship 2027 assignment.
+
+**AI drafts. Deterministic code checks. A person decides.**
