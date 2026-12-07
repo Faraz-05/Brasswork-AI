@@ -48,6 +48,32 @@ Applications JSONL + Area Configuration
 
 The language model provides advisory drafts only. Eligibility checks are implemented in Python, and final decisions remain with human staff.
 
+## Live Deployment
+
+Brasswork AI is deployed on Streamlit Community Cloud.
+
+**Live Application:** [Launch Brasswork AI](https://faraz-05-brasswork-ai-app-9zhbrc.streamlit.app/)
+
+The deployed application provides:
+
+- Interactive application review dashboard.
+- Application search and multi-criteria filtering.
+- Original application inspection.
+- Deterministic rule-check results.
+- Hosted AI-generated and offline fallback drafts.
+- Independent human decision recording.
+- Decision revision history.
+- CSV export of the latest human decisions.
+
+The deployed dashboard uses pre-generated drafts and does not require an LLM API key for ordinary review operations.
+
+### Deployment Limitations
+
+- The application is a demonstration prototype, not a production staff management system.
+- Human decisions are stored in SQLite. Cloud storage may be reset during application restarts or redeployments.
+- Production authentication and role-based access control are not implemented.
+- AI-generated drafts remain advisory, and all final decisions must be made by human staff.
+
 ## Technology Stack
 
 | Component | Technology |
