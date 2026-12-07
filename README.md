@@ -74,6 +74,14 @@ The deployed dashboard uses pre-generated drafts and does not require an LLM API
 - Production authentication and role-based access control are not implemented.
 - AI-generated drafts remain advisory, and all final decisions must be made by human staff.
 
+## Demonstration Video
+
+[Watch the Brasswork AI Product Demonstration](https://drive.google.com/file/d/1P6Wtom0LkaGvq4s51pa4VxgvRB_prmxr/view?usp=sharing)
+
+The demonstration showcases the end-to-end processing pipeline,
+offline and hosted drafting, deterministic rule checks,
+human decision-making, fallback handling and evaluation results.
+
 ## Technology Stack
 
 | Component | Technology |
