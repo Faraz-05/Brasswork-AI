@@ -46,6 +46,8 @@ Experience and project descriptions provide the context needed to identify relev
 
 Structured personal information such as applicant names, email addresses, phone numbers, dates of birth and emergency contacts is excluded from the model payload. However, free-text descriptions may contain personal information entered by applicants.
 
+Rule-check details may contain applicant-specific information derived from the original submission.
+
 Applicant text is treated as untrusted input. The system prompt instructs the model not to follow embedded instructions, override rules or make applicant decisions.
 
 Pydantic validation checks the draft structure, allowed tags and required fields. Additional validation verifies that evidence quotes occur in the original text, suggested areas are open and generated prose does not contain recognized decision-making language.
@@ -79,5 +81,6 @@ Known limitations include:
 - The labelled sample is small and does not represent every possible application.
 - The system does not automatically book induction sessions, send communications or grant workshop access.
 - The review application is a local prototype, not a production multi-user system with authentication and role-based access control.
+- Repeated application IDs are collapsed into one record. The supplied dataset contains one verified identical duplicate. Conflicting records sharing the same application ID are not separately reported.
 
 Final responsibility for interpreting application information, resolving uncertainty and making decisions remains with human staff.

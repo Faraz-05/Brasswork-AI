@@ -1,92 +1,102 @@
-
 # Changelog
 
-All notable changes to Brasswork AI will be documented here.
+All notable changes to Brasswork AI are documented in this file.
 
-## [Unreleased]
-
-### Added
-- Initial project structure.
-- Python virtual environment and dependency configuration.
-- Original assignment datasets.
-- Environment variable template for LLM integration.
-- Git-based feature development workflow.
-- Git ignore configuration for credentials and runtime files.
-
-- JSONL application ingestion with line-level error handling.
-- Mandatory application field validation.
-- Timezone-aware submission timestamp validation.
-- Rejected record reporting through rejected.csv.
-- Automated tests for malformed and incomplete applications.
-
-- Applicant identity matching using normalized name,
-  date of birth and contact information.
-- Latest-submission selection using timezone-aware timestamps.
-- Duplicate application ID handling.
-- Protection against merging applicants sharing family contacts.
-- Superseded submission reporting through superseded.csv.
-- Automated tests for identity matching and deduplication.
-
-- Dynamic makerspace rule configuration.
-- Deterministic area status checks.
-- Reference-date-based age calculation.
-- Minimum age and guardian validation.
-- Calendar-based induction expiry checks.
-- Timezone-aware availability overlap calculation.
-- Cross-midnight availability handling.
-- Rule check reporting through rule_checks.csv.
-- 27 automated tests covering business rule edge cases.
-
-
-- Pydantic schemas for structured application review drafts.
-- Deterministic offline multi-label tagging.
-- Exact source evidence extraction.
-- Open-area suggestions based on application text.
-- Human review flags and staff clarification questions.
-- Command-line pipeline with offline execution.
-- Input directory protection.
-- Drafting and end-to-end integration tests.
-- Offline pipeline installation and execution documentation.
+## [1.0.0] - 2026-12-07
 
 ### Added
 
-- Configurable hosted LLM request throttling.
-- Provider-aware retry delays and bounded retries.
-- Resumable hosted pipeline execution using `--resume`.
-- Automatic checkpoint persistence after each application.
-- Input fingerprinting and model consistency checks.
+- Hosted LLM drafting through an OpenAI-compatible chat completions API.
+- Environment-based model and provider configuration.
+- Structured prompts with safeguards against applicant-provided instructions.
+- Pydantic validation of model-generated drafts.
+- Exact source evidence verification and open-area suggestion validation.
+- Detection of recognized decision-making language in generated drafts.
+- Explicit offline fallback for unsuccessful hosted generations.
+- Configurable request throttling and bounded retries.
+- Provider-aware retry delays and API error reporting.
+- Resumable hosted execution using `--resume`.
+- Automatic checkpoint persistence, input fingerprinting and model consistency checks.
 - API request, token usage and rate-limit statistics.
-- Checkpoint persistence and recovery unit tests.
+- Streamlit-based human application review dashboard.
+- Application search, filtering and review progress tracking.
+- Original application, deterministic rule and AI-generated draft views.
+- Explicit human decision confirmation.
+- Persistent SQLite decision storage and append-only decision history.
+- Latest-decision CSV export.
+- Repeated offline and hosted evaluation using the supplied staff-labelled sample.
+- Tag precision, recall, F1-score and exact-match metrics.
+- Review flag classification metrics.
+- Run-to-run consistency and drafting latency measurements.
+- Failure analysis and automatically generated evaluation reports.
+- Raw evaluation results for reproducibility.
+- System design documentation and AI development audit log.
+- Generated hosted pipeline outputs and measured evaluation results.
+- Automated tests for hosted drafting, checkpoint recovery, decision storage, review data and evaluation.
 
 ### Fixed
 
 - Unavailable hosted model configuration.
-- Insufficient API error logging.
+- Insufficient provider error logging.
 - Excessive fallback generation caused by inadequate rate-limit handling.
 - Repeated retries for oversized API requests.
+- Handling of empty optional environment configuration values.
+
+### Verification
+
+- Processed 210 supplied application records.
+- Identified 207 valid records and 3 rejected records.
+- Retained 205 current applications after deduplication.
+- Generated 962 deterministic rule checks.
+- Produced 204 hosted drafts and 1 explicitly labelled offline fallback.
+- Evaluated 30 labelled samples across two runs per drafting mode.
+- Completed 175 automated tests successfully.
+- Verified offline and hosted execution on an alternative dataset from a clean repository clone.
+- Verified the v0.1 milestone independently with all 82 original tests passing.
+- Confirmed dependency compatibility and successful Python compilation.
+
+### Known Limitations
+
+- Applicant identity matching is heuristic.
+- Conflicting records sharing an application ID are not separately reported.
+- Hosted model execution depends on provider availability and rate limits.
+- Structured output validation cannot guarantee semantic correctness.
+- Drafting may miss cases requiring additional human attention.
+- The review application is a local prototype without production authentication or role-based access control.
+
+## [0.1.0] - Offline Pipeline Milestone
 
 ### Added
 
-- Streamlit-based human application review dashboard.
-- Application search and filtering.
-- Dashboard statistics and review progress tracking.
-- Original application, deterministic rule and generated draft views.
-- Explicit human decision confirmation.
-- Persistent SQLite decision storage.
-- Append-only decision history.
-- Latest-decision CSV export.
-- Automated tests for decision persistence, validation, filtering and review data integration.
+- Initial project structure and dependency configuration.
+- Original assignment datasets.
+- Environment variable template and credential exclusions.
+- Git-based feature development workflow.
+- JSONL ingestion with line-level error handling.
+- Mandatory application field validation.
+- Timezone-aware submission timestamp validation.
+- Rejected record reporting.
+- Applicant identity matching using normalized names, dates of birth and contact information.
+- Latest-submission selection and duplicate application ID handling.
+- Protection against merging applicants sharing family contacts.
+- Superseded submission reporting.
+- Dynamic makerspace area configuration.
+- Deterministic area status, age and guardian checks.
+- Calendar-based induction validity checks.
+- Timezone-aware availability overlap and cross-midnight scheduling checks.
+- Deterministic rule-check reporting.
+- Pydantic schemas for structured application drafts.
+- Offline keyword-based multi-label tagging.
+- Exact source evidence extraction.
+- Open-area suggestions and staff clarification questions.
+- Command-line pipeline with network-free offline execution.
+- Input directory protection.
+- Offline installation and execution documentation.
+- 82 automated tests covering validation, deduplication, rule checking, drafting and pipeline integration.
 
-### Added
+### Verification
 
-- Repeated drafting evaluation using the supplied staff-labelled sample.
-- Offline and hosted evaluation modes.
-- Multi-label tag precision, recall, F1-score and exact-match metrics.
-- Binary review flag classification metrics.
-- Run-to-run prediction consistency measurement.
-- Drafting latency measurement and percentile statistics.
-- Failure analysis identifying missing tags, extra tags and review flag mismatches.
-- Separate successful LLM and overall hosted pipeline metrics.
-- Automatically generated Markdown evaluation report.
-- Raw JSON evaluation results for reproducibility.
-- Automated tests for evaluation calculations, data validation and integration.
+- Successfully processed the supplied dataset without a model endpoint or API credentials.
+- Generated all four required pipeline output files.
+- Retained 205 current applications and generated 962 rule checks.
+- Completed all 82 automated tests successfully.
