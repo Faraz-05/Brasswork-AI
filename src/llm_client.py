@@ -66,11 +66,11 @@ class LLMDrafter:
         api_key = os.getenv("LLM_API_KEY", "").strip()
 
         request_interval = float(
-            os.getenv("LLM_REQUEST_INTERVAL", "15")
+            os.getenv("LLM_REQUEST_INTERVAL") or "15"
         )
 
         max_attempts = int(
-            os.getenv("LLM_MAX_ATTEMPTS", "5")
+            os.getenv("LLM_MAX_ATTEMPTS") or "5"
         )
 
         if not all([base_url, model, api_key]):
